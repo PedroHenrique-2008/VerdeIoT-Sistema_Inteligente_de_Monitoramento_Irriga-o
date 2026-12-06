@@ -1,14 +1,15 @@
-# 🌱 VerdeIoT — Sistema Inteligente de Monitoramento e Irrigação
+# VerdeIoT — Sistema Inteligente de Monitoramento e Irrigação
 
 O **VerdeIoT** é um projeto de monitoramento ambiental e controle de irrigação baseado no **ESP32-C6**. Ele coleta informações de sensores, apresenta os dados em um painel web e permite controlar uma bomba de água manualmente ou por automação.
 
-## 📸 Painel do projeto
+##  Painel do projeto
 
-![Painel web do VerdeIoT](assets/dashboard-verdeiot.jpg)
+![Painel web do VerdeIoT](<img width="634" height="1378" alt="WhatsApp Image 2026-12-04 at 17 40 43" src="https://github.com/user-attachments/assets/68afc2db-eb9b-4c64-8df5-30a6f6cc98d4" />
+)
 
 *Captura do painel web em execução.*
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 - Monitoramento da umidade do solo e detecção de água/chuva.
 - Leitura de temperatura e umidade relativa do ar com DHT22.
@@ -20,7 +21,7 @@ O **VerdeIoT** é um projeto de monitoramento ambiental e controle de irrigaçã
 - Mapa com Leaflet/OpenStreetMap, localização aproximada por IP e informações meteorológicas via serviços externos.
 - Ponto de acesso local para acessar o painel mesmo quando o roteador não está disponível.
 
-## 🧰 Componentes utilizados
+##  Componentes utilizados
 
 | Componente | Função |
 |---|---|
@@ -32,7 +33,7 @@ O **VerdeIoT** é um projeto de monitoramento ambiental e controle de irrigaçã
 | Bomba DC 12 V | Realiza a irrigação |
 | Fonte externa 12 V | Alimenta a bomba |
 
-## 🔌 Pinagem definida no código
+##  Pinagem definida no código
 
 | Sinal | GPIO do ESP32-C6 |
 |---|---:|
@@ -45,7 +46,7 @@ O **VerdeIoT** é um projeto de monitoramento ambiental e controle de irrigaçã
 
 > **Atenção:** confira o pinout da sua placa ESP32-C6 antes de montar. Os GPIOs disponíveis podem variar conforme a placa. Verifique também se as saídas dos módulos são compatíveis com 3,3 V; não aplique 5 V diretamente a um GPIO do ESP32-C6.
 
-## 🧩 Diagrama esquemático
+##  Diagrama esquemático
 
 O diagrama abaixo representa as ligações funcionais previstas no código. As linhas de alimentação da bomba são separadas das conexões de sinal do microcontrolador.
 
@@ -89,7 +90,7 @@ flowchart LR
 
 > O diagrama é funcional, não representa o circuito interno dos módulos nem substitui a conferência dos terminais e das especificações dos componentes.
 
-## 💻 Trecho do código
+##  Trecho do código
 
 O programa utiliza `analogRead()` para obter as leituras analógicas e `digitalRead()` para consultar as saídas digitais dos módulos:
 
@@ -107,7 +108,7 @@ void readAnalogSensors() {
 
 As leituras passam por um filtro de média móvel. Em seguida, `updateAdaptive()` atualiza os limites observados e calcula percentuais relativos à faixa aprendida pelo sistema.
 
-## ⚙️ Como funciona a irrigação
+##  Como funciona a irrigação
 
 - **Manual:** o usuário aciona ou desliga a bomba pelo painel. O código limita o acionamento manual a 30 segundos.
 - **Automático:** quando a leitura relativa do solo indica valor igual ou inferior a 30%, o sistema pode iniciar a irrigação. O ciclo termina ao atingir 55% ou após 20 segundos.
@@ -116,7 +117,7 @@ As leituras passam por um filtro de média móvel. Em seguida, `updateAdaptive()
 
 **Observação:** os percentuais de solo e chuva são estimativas relativas às leituras ADC mínimas e máximas aprendidas; não são medições laboratoriais de umidade. A faixa precisa ser observada e validada nas condições reais de uso.
 
-## 🌐 Acesso ao painel
+##  Acesso ao painel
 
 O ESP32-C6 cria uma rede local de configuração:
 
@@ -125,7 +126,7 @@ O ESP32-C6 cria uma rede local de configuração:
 
 Também pode conectar-se a um roteador Wi-Fi para permitir o acesso pela rede local. O painel e as leituras locais continuam disponíveis pelo ponto de acesso mesmo sem internet. Recursos externos, como mapa e previsão do tempo, dependem de conexão com a internet.
 
-## 🚀 Instalação básica
+##  Instalação básica
 
 1. Instale o suporte de placas ESP32 no Arduino IDE.
 2. Instale a biblioteca **DHT sensor library** (Adafruit).
@@ -135,7 +136,7 @@ Também pode conectar-se a um roteador Wi-Fi para permitir o acesso pela rede lo
 6. Selecione a placa ESP32-C6 correspondente e a porta correta no Arduino IDE.
 7. Envie o programa e acesse `http://192.168.4.1` conectado à rede `VerdeIoT-Config`.
 
-## 📚 Bibliotecas e serviços
+##  Bibliotecas e serviços
 
 - **Arduino core para ESP32** — suporte ao microcontrolador.
 - **DHT sensor library** — leitura do DHT22.
@@ -143,11 +144,3 @@ Também pode conectar-se a um roteador Wi-Fi para permitir o acesso pela rede lo
 - **Leaflet** e **OpenStreetMap** — mapa no painel.
 - **IPWho.is** — estimativa de localização por IP.
 - **Open-Meteo** — dados meteorológicos.
-
-## 🔐 Segurança e publicação
-
-Antes de enviar o projeto para um repositório público, substitua as credenciais pessoais de Wi-Fi no sketch e não publique senhas. Altere também a senha padrão do ponto de acesso. Mantenha a bomba desligada durante os primeiros testes de leitura e confirme a lógica do relé antes de conectar a alimentação de 12 V.
-
-## 📄 Licença
-
-Defina aqui a licença de distribuição do projeto, caso queira permitir que outras pessoas reutilizem ou modifiquem o código.
