@@ -4,8 +4,7 @@ O **VerdeIoT** é um projeto de monitoramento ambiental e controle de irrigaçã
 
 ##  Painel do projeto
 
-![Painel web do VerdeIoT](<img width="634" height="1378" alt="painel_web" src="https://github.com/user-attachments/assets/c4ba7ee7-f761-4c7c-84ed-beb43bd0e430" />
-)
+![Painel web do VerdeIoT](assets/painel_web.jpeg)
 
 *Captura do painel web em execução.*
 
